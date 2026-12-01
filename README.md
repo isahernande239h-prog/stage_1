@@ -152,6 +152,8 @@ On GitHub the three suites run on every push (`.github/workflows/tests.yml`). Ea
 container, so there the `mongo` tests run too.
 Another job runs the sample data example from [Usage](#usage) in the three languages and checks that
 the pipeline log and the search result are exactly the same.
+The tests also run on Windows (without MongoDB), which is where names like `con.txt` in the `hier`
+store would break.
 
 ## Benchmarks
 
