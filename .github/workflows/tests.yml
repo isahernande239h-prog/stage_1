@@ -96,3 +96,29 @@ jobs:
             diff out/py.json out/$lang.json
           done
           echo "same output in python, java and javascript"
+
+  windows:
+    # The hier store has to avoid names like con.txt or nul.txt, which only fail on Windows.
+    # Service containers only work on Linux runners, so here the mongo tests are skipped.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install -r python/requirements.txt
+      - run: python -m pytest -q
+        working-directory: python
+      - run: mvn -B -f java/pom.xml test
+      - run: npm ci
+        working-directory: javascript
+      - run: npm test
+        working-directory: javascript
